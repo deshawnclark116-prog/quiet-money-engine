@@ -215,35 +215,61 @@ def qualified_event(company,filing,seen_utc):
 
 
 def update_outcomes(state,price_feed,asof_utc):
-    """Only seven FUTURE exchange sessions after actual first discovery."""
+    """Credit outcomes ONLY for seven actual consecutive MARKET sessions.
+
+    A trading halt, stock feed gap or merger must never turn a period of
+    missing equity sessions into a fabricated seven-session winner.
+    """
     resolved=0
     missing=0
+    try:
+        spy,_=clean_bars(price_feed("SPY",180))
+        benchmark=completed(spy,asof_utc)
+    except Exception:
+        benchmark=[]
+    if not benchmark:
+        return {"resolved_now":0,"missing_price_coverage":len([
+            e for e in state["signals"]
+            if e.get("status")=="awaiting_seven_sessions"]),
+            "pending":sum(e.get("status")=="awaiting_seven_sessions"
+                          for e in state["signals"])}
+    benchmark_days=[b["date"] for b in benchmark]
     for item in state["signals"]:
         if item.get("status")!="awaiting_seven_sessions":continue
         ticker=item["ticker"]
         obs=datetime.fromisoformat(item["first_observed_utc"])
         first_day=obs.astimezone(ET).date().isoformat()
+        spy_prev=[d for d in benchmark_days if d<=first_day]
+        spy_future=[d for d in benchmark_days if d>first_day]
+        if not spy_prev:
+            missing+=1
+            continue
+        if len(spy_future)<TRACK_DAYS:
+            continue  # Right-censored; never fabricate a return
+        expected=spy_future[:TRACK_DAYS]
         try:
             bars,_=clean_bars(price_feed(ticker,180))
         except Exception:
             missing+=1
             continue
         bars=completed(bars,asof_utc)
-        # Conservative T+1: signal reference is last completed bar ON or
-        # BEFORE first observation's calendar date. Never trade at same close.
-        eligible=[i for i,b in enumerate(bars) if b["date"]<=first_day]
-        if not eligible:
+        prior=[i for i,b in enumerate(bars) if b["date"]<=first_day]
+        if not prior:
             missing+=1
             continue
-        i=eligible[-1]
-        later=bars[i+1:i+8]
-        # A holiday is fine; the NEXT seven actual sessions are required.
-        if len(later)!=TRACK_DAYS:continue
-        outcome=paper_fill_outcome(bars,i)
-        if outcome.get("status") not in ("evaluated","cancelled"):
+        i=prior[-1]
+        later=bars[i+1:i+1+TRACK_DAYS]
+        # Last stock bar before signal must equal the benchmark reference
+        # and every future stock bar must equal the next SPY exchange day.
+        if (bars[i]["date"]!=spy_prev[-1] or len(later)!=TRACK_DAYS or
+            [b["date"] for b in later]!=expected):
+            missing+=1
+            continue
+        result=paper_fill_outcome(bars,i)
+        if result.get("status") not in ("evaluated","cancelled"):
             continue
         item["status"]="resolved"
-        item["outcome"]=outcome
+        item["outcome"]=result
         resolved+=1
     return {"resolved_now":resolved,"missing_price_coverage":missing,
             "pending":sum(r.get("status")=="awaiting_seven_sessions"
@@ -360,7 +386,7 @@ def report_md(result):
       "Filings deferred due review capacity: "+str(cov.get("deferred_unreviewed","n/a")),
       "Forward outcomes resolved: "+str(cov.get("resolved_now",0)),
       "",
-      "| Company | First observed UTC | 5d price pre-discovery | Research classification | Result |",
+      "| Company | First observed UTC | 5d price at first observation | Research classification | Result |",
       "|---|---|---:|---|---|"]
     for s in result["state"]["signals"]:
         p=s["price_at_discovery"]
