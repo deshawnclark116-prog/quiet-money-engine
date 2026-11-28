@@ -185,6 +185,35 @@ class SECFirstContracts(unittest.TestCase):
         self.assertLess(outcome["net_return_pct"],0)
         self.assertEqual(st["signals"][0]["status"],"resolved")
 
+    def test_halted_stock_missing_exchange_day_is_never_a_win(self):
+        x=run()
+        state=x["state"]
+        def feed(ticker,days):
+            stock=flat_prices(ticker,days)
+            if ticker=="AAA":
+                stock=[b for b in stock if b["date"]!="2026-11-23"]
+            return stock
+        outcome=update_outcomes(state,feed,"2026-12-10T23:00:00+00:00")
+        self.assertEqual(outcome["resolved_now"],0)
+        self.assertGreaterEqual(outcome["missing_price_coverage"],1)
+        self.assertEqual(state["signals"][0]["status"],"awaiting_seven_sessions")
+        self.assertIsNone(state["signals"][0]["outcome"])
+
+    def test_missing_benchmark_prevents_outcome_invention(self):
+        state=run()["state"]
+        def feed(ticker,days):
+            return [] if ticker=="SPY" else flat_prices(ticker,days)
+        outcome=update_outcomes(state,feed,"2026-12-10T23:00:00+00:00")
+        self.assertEqual(outcome["resolved_now"],0)
+        self.assertEqual(outcome["pending"],1)
+
+    def test_reported_risk_blocks_even_when_classification_incomplete(self):
+        def partially_reviewed(ticker,*,now_utc):
+            return {"classification":"research_incomplete",
+                    "verified_primary_events":[fake_event(now_utc)],
+                    "risks":[{"risk_code":"share_count_growth_over_20pct"}]}
+        self.assertEqual(run(company_research=partially_reviewed)["state"]["signals"],[])
+
     def test_all_official_sources_missing_not_mistaken_as_zero_events(self):
         def fail(now):raise RuntimeError("index down")
         x=research_once(now=NOW,contact="Oper contact@realmail.org",
