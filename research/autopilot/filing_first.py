@@ -196,7 +196,8 @@ def price_snapshot(prices,asof_utc):
 def qualified_event(company,filing,seen_utc):
     """Never promote a generic SEC filing or weak company-quality score."""
     if not isinstance(company,dict):return None
-    if company.get("classification")=="risk_blocked":return None
+    if (company.get("classification")=="risk_blocked" or
+        company.get("risks")):return None
     for row in company.get("verified_primary_events") or []:
         if not isinstance(row,dict):continue
         if (row.get("event_id")!=filing["accession"] or
@@ -259,10 +260,18 @@ def research_once(*,now=None,prior=None,contact=None,index_loader=None,
     state=validate(prior)
     contact=os.getenv("EDGAR_CONTACT","") if contact is None else contact
     if not contact_valid(contact):
+        # SEC discovery is blocked, but already-observed signals must still
+        # receive their future price outcomes, even if credentials disappear.
+        outcome_status={"resolved_now":0,"missing_price_coverage":0,
+                        "pending":sum(x.get("status")=="awaiting_seven_sessions"
+                                      for x in state["signals"])}
+        if state["signals"]:
+            outcome_status=update_outcomes(state,price_feed or get_price_history,observed)
+        state["last_run_utc"]=observed
         return {"version":VERSION,"status":"blocked_missing_real_SEC_contact",
                 "mode":"RESEARCH_ONLY_NO_ORDERS","last_run_utc":observed,
-                "coverage":{"reviewed":0,"verified_inflections":0},
-                "state":state}
+                "coverage":{"reviewed":0,"verified_inflections":0,
+                            **outcome_status},"state":state}
     if index_loader is None:
         index_loader=lambda t:sec_recent_index(t,contact)
     if ticker_map_loader is None:
