@@ -5,11 +5,15 @@ on:
     paths:
       - "research/autopilot/filing_first.py"
       - "research/autopilot/test_filing_first.py"
+      - "research/long_horizon/live_sec.py"
+      - "research/long_horizon/test_live_sec.py"
       - ".github/workflows/sec-filing-first-research.yml"
   push:
     paths:
       - "research/autopilot/filing_first.py"
       - "research/autopilot/test_filing_first.py"
+      - "research/long_horizon/live_sec.py"
+      - "research/long_horizon/test_live_sec.py"
       - ".github/workflows/sec-filing-first-research.yml"
   schedule:
     # After US close; next-session hypothetical fills are never backdated.
@@ -36,11 +40,12 @@ jobs:
         run: |
           python -m unittest discover -s research/autopilot -p 'test_filing_first.py' -v
           python -m unittest discover -s research/long_horizon -p 'test_verified_financial_events.py' -v
+          python -m unittest discover -s research/long_horizon -p 'test_live_sec.py' -v
           python -m unittest discover -s research/autopilot -p 'test_entry_audit.py' -v
 
   research:
     needs: contracts
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
