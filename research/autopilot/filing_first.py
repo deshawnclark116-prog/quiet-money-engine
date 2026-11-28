@@ -41,7 +41,7 @@ def contact_valid(contact):
     low=value.lower()
     return ("@" in value and len(value)>=12 and not any(
         s in low for s in ("example.", "your name", "your@email",
-                         "contact@", "noreply", "no-reply", "placeholder")))
+                         "noreply", "no-reply", "placeholder")))
 
 
 def parse_master_index(raw, *, expected_day):
@@ -133,7 +133,7 @@ def choose_filings(filings,by_cik,already_seen,max_review):
             eligible.add(accession)
             if accession not in already_seen:
                 out.append({**raw,"ticker":ticker})
-    out.sort(key=lambda x:(-x["filed_date"],x["accession"]))
+    out.sort(key=lambda x:(x["filed_date"],x["accession"]),reverse=True)
     # One new accession per issuer per pass, with deterministic order.
     unique=[]
     checked=set()
