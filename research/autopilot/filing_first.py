@@ -173,6 +173,10 @@ def price_snapshot(prices,asof_utc):
     if len(stock)<26 or stock[-1]["date"] not in spy_map:
         return {"status":"missing_completed_benchmark_aligned_history"}
     last=stock[-1]
+    date_now=datetime.fromisoformat(asof_utc.replace("Z","+00:00")).astimezone(ET).date()
+    date_last=date.fromisoformat(last["date"])
+    if (date_now-date_last).days>4:
+        return {"status":"stale_stock_close","last_complete_session":last["date"]}
     closes=stock[-26:]
     day=last["date"]
     if any(row["date"] not in spy_map for row in closes):
@@ -355,7 +359,7 @@ def research_once(*,now=None,prior=None,contact=None,index_loader=None,
         # Missing or extended price is evidence, not permission to trade.
         priority=("verified_change_not_yet_extended"
             if (snapshot.get("status")=="measured_not_executable_quote"
-                and snapshot["five_session_change_pct"]<=3.0
+                and -8.0<=snapshot["market_relative_5d_pct"]<=3.0
                 and snapshot["twenty_session_change_pct"]<=15.0)
             else "verified_change_watch_only")
         state["signals"].append({
