@@ -35,63 +35,147 @@ FIELDS = {
 
 
 def extract_receipts(companyfacts: Mapping, received_at_utc: str, *, cap=35) -> list[dict]:
-    """Normalize SEC XBRL observations into point-in-time financial receipts.
+    """Normalize SEC financial receipts, including mathematically reconstructed Q2/Q3.
 
-    Only annual/quarter flows are eligible; YTD cash flow is not annualized
-    by silently treating a nine-month figure as one quarter. If multiple
-    taxonomy tags exist for a metric use a single primary tag consistently.
+    Quarterly US 10-Q cash-flow statements are frequently cumulative YTD.
+    NEVER treat a six- or nine-month cash-flow figure as one quarter.
+    Q2 = six-month YTD minus first-quarter YTD.
+    Q3 = nine-month YTD minus six-month YTD.
+    Only derive from the SAME XBRL taxonomy/tag/unit/fiscal start and from
+    observations available as of the current filing. Original accession
+    lineage and derivation method are preserved with each receipt.
+
+    This adapter is live first-observed discovery, NOT a past backtest.
     """
-    facts = companyfacts.get("facts") or {} if isinstance(companyfacts, Mapping) else {}
-    out = []
-    for metric, (shape, unit, alternatives) in FIELDS.items():
-        candidates = []
-        for taxonomy, tag in alternatives:
-            source = ((facts.get(taxonomy) or {}).get(tag) or {})
-            raw = (source.get("units") or {}).get(unit) or []
-            eligible = []
-            for row in raw:
-                end = row.get("end")
-                accession = row.get("accn")
-                filed = row.get("filed")
-                form = row.get("form")
-                try:
-                    d_end = date.fromisoformat(end)
-                    d_filed = date.fromisoformat(filed)
-                    value = float(row["val"])
-                except (ValueError, TypeError, KeyError, OverflowError):
+    facts=(companyfacts.get("facts") or {}) if isinstance(companyfacts,Mapping) else {}
+    try:
+        received=datetime.fromisoformat(received_at_utc.replace("Z","+00:00"))
+        if received.tzinfo is None:return []
+        received=received.astimezone(timezone.utc)
+    except (AttributeError,ValueError,TypeError):
+        return []
+    valid_forms={"10-K","10-Q","20-F","40-F","10-K/A","10-Q/A"}
+    output=[]
+
+    def intake(raw,shape,metric,unit):
+        raw_data=[]
+        for row in raw:
+            if not isinstance(row,dict):continue
+            try:
+                d_end=date.fromisoformat(row["end"])
+                d_filed=date.fromisoformat(row["filed"])
+                value=float(row["val"])
+                accession=str(row["accn"])
+                form=str(row["form"])
+                if d_filed>received.date() or d_end>d_filed:
                     continue
-                if not accession or form not in {"10-K", "10-Q", "20-F", "40-F", "10-K/A", "10-Q/A"}:
+                if not accession or form not in valid_forms:
                     continue
-                if shape == "instant":
-                    basis = "instant"
-                    if row.get("start"):
+                if not __import__("math").isfinite(value):
+                    continue
+            except (ValueError,TypeError,KeyError,OverflowError):
+                continue
+            start=None
+            if row.get("start"):
+                try:start=date.fromisoformat(row["start"])
+                except (ValueError,TypeError):continue
+            if shape=="instant" and start is not None:continue
+            if shape=="flow" and (start is None or start>=d_end):continue
+            days=(d_end-start).days if start else 0
+            raw_data.append({"metric":metric,"unit":unit,"value":value,
+                             "start":start,"end":d_end,"filed":d_filed,
+                             "accession":accession,"form":form,"days":days})
+        return raw_data
+
+    def as_receipt(row,basis,**metadata):
+        return {"metric":row["metric"],"value":row["value"],
+                "unit":row["unit"],"period_basis":basis,
+                "period_end":row["end"].isoformat(),
+                "filed_at":datetime.combine(
+                    row["filed"],time.min,tzinfo=timezone.utc).isoformat(),
+                "first_seen_at":received_at_utc,
+                "accession":row["accession"],"source":"sec_xbrl",
+                **metadata}
+
+    for metric,(shape,unit,alternatives) in FIELDS.items():
+        variants=[]
+        for taxonomy,tag in alternatives:
+            raw=(((facts.get(taxonomy) or {}).get(tag) or {})
+                 .get("units") or {}).get(unit) or []
+            rows=intake(raw,shape,metric,unit)
+            eligible=[]
+            for row in rows:
+                if shape=="instant":
+                    eligible.append(as_receipt(row,"instant"))
+                elif 330<=row["days"]<=395:
+                    eligible.append(as_receipt(row,"annual"))
+                elif 70<=row["days"]<=112:
+                    eligible.append(as_receipt(row,"quarter"))
+            if shape=="flow":
+                # A company can issue prior-period restatements. The YTD
+                # components must be filed reasonably close to THEIR own
+                # original quarter, not reconstructed from a later comparative
+                # figure mixed with a different statement vintage.
+                for curr in rows:
+                    if curr["form"] not in {"10-Q","10-Q/A"}:
                         continue
-                else:
-                    try:
-                        start = date.fromisoformat(row["start"])
-                        days = (d_end-start).days
-                    except (ValueError, TypeError, KeyError):
-                        continue
-                    if 330 <= days <= 395:
-                        basis = "annual"
-                    elif 70 <= days <= 112:
-                        basis = "quarter"
+                    length=curr["days"]
+                    if 145<=length<=215:
+                        earlier=(70,112)
+                    elif 235<=length<=315:
+                        earlier=(145,215)
                     else:
-                        continue  # YTD and odd reporting durations unsupported
-                eligible.append({"metric": metric, "value": value,
-                                 "unit": unit, "period_basis": basis,
-                                 "period_end": end,
-                                 "filed_at": datetime.combine(d_filed, time.min,tzinfo=timezone.utc).isoformat(),
-                                 "first_seen_at": received_at_utc,
-                                 "accession": accession,
-                                 "source": "sec_xbrl"})
+                        continue
+                    if (curr["filed"]-curr["end"]).days>180:
+                        continue
+                    matches=[
+                        prior for prior in rows
+                        if prior["form"] in {"10-Q","10-Q/A"}
+                        and prior["start"]==curr["start"]
+                        and earlier[0]<=prior["days"]<=earlier[1]
+                        and 70<=(curr["end"]-prior["end"]).days<=112
+                        and prior["filed"]<=curr["filed"]
+                        and prior["end"]<curr["end"]
+                        and (prior["filed"]-prior["end"]).days<=180
+                    ]
+                    if not matches:continue
+                    previous=max(matches,key=lambda r:(r["end"],r["filed"]))
+                    # Avoid incorrectly adding a derived quarter when a
+                    # genuine stand-alone quarter is already published.
+                    if any(
+                        r["period_basis"]=="quarter"
+                        and r["accession"]==curr["accession"]
+                        and r["period_end"]==curr["end"].isoformat()
+                        for r in eligible
+                    ):
+                        continue
+                    difference=curr["value"]-previous["value"]
+                    eligible.append(as_receipt(
+                        {**curr,"value":difference},"quarter",
+                        derivation="same_tag_YTD_difference",
+                        component_accessions=[
+                            curr["accession"],previous["accession"]],
+                        original_ytd_usd=curr["value"],
+                        prior_ytd_usd=previous["value"]))
             if eligible:
-                candidates = eligible
-                break
-        candidates.sort(key=lambda r: (r["period_end"],r["filed_at"]),reverse=True)
-        # Keep previous comparable periods, but not an unlimited SEC dump.
-        out.extend(candidates[:cap])
-    return out
+                # Select one primary tag that actually contains the freshest
+                # comparable periods; an obsolete alternate must not mask a
+                # current standardized tag with newer records.
+                variants.append(eligible)
+        if not variants:continue
+        chosen=max(variants,key=lambda entries:max(
+            (e["period_end"],e["filed_at"]) for e in entries))
+        chosen.sort(key=lambda r:(r["period_end"],r["filed_at"]),reverse=True)
+        # Unique accession/period/basis avoids double counting two contexts.
+        dedup=[]
+        used=set()
+        for entry in chosen:
+            key=(entry["accession"],entry["period_end"],entry["period_basis"])
+            if key in used:continue
+            used.add(key)
+            dedup.append(entry)
+        output.extend(dedup[:cap])
+    return output
 
 
 def extract_regulatory_alerts(submissions: Mapping, received_at_utc: str) -> list[dict]:

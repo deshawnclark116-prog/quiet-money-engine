@@ -1,0 +1,127 @@
+name: sec-filing-first-research
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "research/autopilot/filing_first.py"
+      - "research/autopilot/test_filing_first.py"
+      - "research/long_horizon/live_sec.py"
+      - "research/long_horizon/test_live_sec.py"
+      - ".github/workflows/sec-filing-first-research.yml"
+  push:
+    paths:
+      - "research/autopilot/filing_first.py"
+      - "research/autopilot/test_filing_first.py"
+      - "research/long_horizon/live_sec.py"
+      - "research/long_horizon/test_live_sec.py"
+      - ".github/workflows/sec-filing-first-research.yml"
+  schedule:
+    # After US close; next-session hypothetical fills are never backdated.
+    - cron: "35 23 * * 1-5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quiet-money-sec-first-state
+  cancel-in-progress: false
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check SEC first-seen, no future data and original paper mechanics
+        run: |
+          python -m unittest discover -s research/autopilot -p 'test_filing_first.py' -v
+          python -m unittest discover -s research/long_horizon -p 'test_verified_financial_events.py' -v
+          python -m unittest discover -s research/long_horizon -p 'test_live_sec.py' -v
+          python -m unittest discover -s research/autopilot -p 'test_entry_audit.py' -v
+
+  research:
+    needs: contracts
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      EDGAR_CONTACT: ${{ secrets.EDGAR_CONTACT }}
+      PRICE_PROVIDER_ORDER: stooq,yahoo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Restore original first-discovery timestamps; refuse state reset
+        run: |
+          set -euo pipefail
+          if git fetch origin 'refs/heads/fundamentals-state:refs/remotes/origin/fundamentals-state' 2>/dev/null; then
+            if ! git show origin/fundamentals-state:filing/filing_first_state.json > previous_filing_state.json; then
+              echo "::error::Persisted fundamentals branch is incomplete; refuse reset."
+              exit 1
+            fi
+            python - <<'PY'
+          import json
+          x=json.load(open('previous_filing_state.json'))
+          assert x.get("version")=="filing_first_forward_v1" and x.get("schema")==1
+          assert isinstance(x.get("filings"),dict) and isinstance(x.get("signals"),list)
+          print("Restored original filing receipts:",len(x["filings"]))
+          PY
+          else
+            echo "First run: establishing new prospective filing-research state."
+          fi
+      - name: Discover verified SEC financial improvements before checking price
+        run: |
+          set -euo pipefail
+          if [ -s previous_filing_state.json ]; then
+            python -m research.autopilot.filing_first --previous previous_filing_state.json --out-dir filing_first_output
+          else
+            python -m research.autopilot.filing_first --out-dir filing_first_output
+          fi
+      - name: Display real coverage and explicit blockers, including missing contact
+        if: always()
+        run: |
+          if [ -f filing_first_output/filing_first_report.md ]; then
+            cat filing_first_output/filing_first_report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "SEC-first scan failed; state was not written." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Store immutable observed company changes away from paper trade ledger
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/qme-filing-first
+          cp filing_first_output/* /tmp/qme-filing-first/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git show-ref --verify --quiet refs/remotes/origin/fundamentals-state; then
+            git switch -c fundamentals-state --track origin/fundamentals-state
+          else
+            git switch -c fundamentals-state
+          fi
+          mkdir -p filing
+          cp /tmp/qme-filing-first/* filing/
+          git add filing/filing_first_state.json filing/filing_first_latest.json filing/filing_first_report.md
+          if git diff --cached --quiet; then
+            echo "No new SEC research receipts."
+          else
+            git commit -m "filing-first: preserve first-seen events and forward outcomes"
+            git push origin HEAD:refs/heads/fundamentals-state
+          fi
+      - name: Retain full scan audit output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: filing-first-${{ github.run_id }}
+          path: filing_first_output/
+          retention-days: 30
+          if-no-files-found: warn
