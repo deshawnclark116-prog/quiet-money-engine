@@ -1,0 +1,13 @@
+{
+  "coverage": {
+    "missing_price_coverage": 0,
+    "pending": 0,
+    "resolved_now": 0,
+    "reviewed": 0,
+    "verified_inflections": 0
+  },
+  "last_run_utc": "2026-11-29T00:00:54.252334+00:00",
+  "mode": "RESEARCH_ONLY_NO_ORDERS",
+  "status": "blocked_missing_real_SEC_contact",
+  "version": "filing_first_forward_v1"
+}
