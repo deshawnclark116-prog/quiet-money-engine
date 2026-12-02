@@ -7,28 +7,28 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-11-30 |
+| Latest evaluation date | 2026-12-01 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $23.12 |
-| Cash | $9.72 |
-| Total net P&L (marked) | $-1.88 |
-| Total return | -7.52% |
-| SPY passive return (observed period) | -3.20% |
-| Return minus SPY (percentage points) | -4.33 |
-| Current week net P&L (marked) | $-0.30 |
+| Marked portfolio equity | $23.22 |
+| Cash | $1.42 |
+| Total net P&L (marked) | $-1.78 |
+| Total return | -7.11% |
+| SPY passive return (observed period) | -2.39% |
+| Return minus SPY (percentage points) | -4.72 |
+| Current week net P&L (marked) | $-0.19 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.3% |
+| Progress against weekly target | -0.2% |
 | Realized P&L | $-2.03 |
-| Unrealized P&L, price marks | $+0.15 |
+| Unrealized P&L, price marks | $+0.25 |
 | Closed trades | 2 |
 | Winning trades | 0 |
 | Closed-trade win rate | 0.0% |
 | Max snapshot-to-snapshot drawdown | 8.13% |
-| Open positions | 1 |
-| Pending next-session entries | 1 |
+| Open positions | 2 |
+| Pending next-session entries | 0 |
 | Price feed errors | 0 |
 | Stale position marks | None |
-| Forward research signals logged | 3 |
+| Forward research signals logged | 4 |
 | Shadow outcomes resolved | 0 |
 
 ## Open positions
@@ -36,12 +36,13 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Ticker | Shares | Entry | Stop | Target | Opened |
 |---|---:|---:|---:|---:|---|
 | POWW | 5 | $2.6497 | $2.4377 | $3.0737 | 2026-11-24 |
+| RERE | 2 | $4.1509 | $3.8188 | $4.8150 | 2026-12-01 |
 
 ## Pending signals
 
 | Ticker | Recorded session | Close when signaled |
 |---|---|---:|
-| RERE | 2026-11-30 | $4.1600 |
+| None | — | — |
 
 ## Most recent closed paper trades
 
