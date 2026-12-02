@@ -7,19 +7,19 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-01 |
+| Latest evaluation date | 2026-12-02 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $23.22 |
+| Marked portfolio equity | $23.32 |
 | Cash | $1.42 |
-| Total net P&L (marked) | $-1.78 |
-| Total return | -7.11% |
-| SPY passive return (observed period) | -2.39% |
-| Return minus SPY (percentage points) | -4.72 |
-| Current week net P&L (marked) | $-0.19 |
+| Total net P&L (marked) | $-1.68 |
+| Total return | -6.71% |
+| SPY passive return (observed period) | -2.41% |
+| Return minus SPY (percentage points) | -4.30 |
+| Current week net P&L (marked) | $-0.09 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.2% |
+| Progress against weekly target | -0.1% |
 | Realized P&L | $-2.03 |
-| Unrealized P&L, price marks | $+0.25 |
+| Unrealized P&L, price marks | $+0.35 |
 | Closed trades | 2 |
 | Winning trades | 0 |
 | Closed-trade win rate | 0.0% |
@@ -27,7 +27,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Open positions | 2 |
 | Pending next-session entries | 0 |
 | Price feed errors | 0 |
-| Stale position marks | None |
+| Stale position marks | RERE |
 | Forward research signals logged | 4 |
 | Shadow outcomes resolved | 0 |
 
