@@ -7,35 +7,34 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-02 |
+| Latest evaluation date | 2026-12-03 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $23.22 |
-| Cash | $1.42 |
-| Total net P&L (marked) | $-1.78 |
-| Total return | -7.11% |
-| SPY passive return (observed period) | -2.41% |
-| Return minus SPY (percentage points) | -4.69 |
-| Current week net P&L (marked) | $-0.19 |
+| Marked portfolio equity | $23.33 |
+| Cash | $15.51 |
+| Total net P&L (marked) | $-1.67 |
+| Total return | -6.67% |
+| SPY passive return (observed period) | -2.37% |
+| Return minus SPY (percentage points) | -4.30 |
+| Current week net P&L (marked) | $-0.08 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.2% |
-| Realized P&L | $-2.03 |
-| Unrealized P&L, price marks | $+0.25 |
-| Closed trades | 2 |
-| Winning trades | 0 |
-| Closed-trade win rate | 0.0% |
+| Progress against weekly target | -0.1% |
+| Realized P&L | $-1.19 |
+| Unrealized P&L, price marks | $-0.48 |
+| Closed trades | 3 |
+| Winning trades | 1 |
+| Closed-trade win rate | 33.3% |
 | Max snapshot-to-snapshot drawdown | 8.13% |
-| Open positions | 2 |
+| Open positions | 1 |
 | Pending next-session entries | 0 |
 | Price feed errors | 0 |
 | Stale position marks | None |
 | Forward research signals logged | 4 |
-| Shadow outcomes resolved | 0 |
+| Shadow outcomes resolved | 1 |
 
 ## Open positions
 
 | Ticker | Shares | Entry | Stop | Target | Opened |
 |---|---:|---:|---:|---:|---|
-| POWW | 5 | $2.6497 | $2.4377 | $3.0737 | 2026-11-24 |
 | RERE | 2 | $4.1509 | $3.8188 | $4.8150 | 2026-12-01 |
 
 ## Pending signals
@@ -48,6 +47,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Entry | Exit | Shares | Net P&L | Exit trigger |
 |---|---|---|---:|---:|---|
+| POWW | 2026-11-24 | 2026-12-03 | 5 | $+0.84 | time_exit |
 | AMPX | 2026-11-13 | 2026-11-16 | 1 | $-0.89 | gap_through_stop |
 | ACHR | 2026-11-13 | 2026-11-13 | 3 | $-1.14 | protective_stop |
 
