@@ -3,7 +3,7 @@
     "cash": 1.418299,
     "closed": 2,
     "date": "2026-12-02",
-    "equity": 23.3228,
+    "equity": 23.2235,
     "forward_shadow": {
       "new_signals": 0,
       "newly_resolved": 0,
@@ -17,10 +17,8 @@
     "pending": 0,
     "scan_count": 72,
     "signals": [],
-    "stale_positions": [
-      "RERE"
-    ],
-    "unrealized_pnl": 0.354
+    "stale_positions": [],
+    "unrealized_pnl": 0.2548
   },
   "paper_only": true,
   "source": "daily_bars_not_real_time_bid_ask",
