@@ -147,11 +147,9 @@
     {
       "cash": 15.5118,
       "date": "2026-12-03",
-      "equity": 23.3724,
-      "stale_positions": [
-        "RERE"
-      ],
-      "unrealized_pnl": -0.4412
+      "equity": 23.3327,
+      "stale_positions": [],
+      "unrealized_pnl": -0.4809
     }
   ],
   "events": [
@@ -274,7 +272,7 @@
       "ticker": "POWW"
     }
   ],
-  "last_run_at_utc": "2026-12-04T01:57:54.689387+00:00",
+  "last_run_at_utc": "2026-12-04T10:50:37.986486+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -399,7 +397,7 @@
         "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-04T01:57:54.689387+00:00",
+    "last_observation_utc": "2026-12-04T10:50:37.986486+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
