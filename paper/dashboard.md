@@ -7,19 +7,19 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-04 |
+| Latest evaluation date | 2026-12-07 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $23.31 |
+| Marked portfolio equity | $23.17 |
 | Cash | $15.51 |
-| Total net P&L (marked) | $-1.69 |
-| Total return | -6.75% |
-| SPY passive return (observed period) | -3.84% |
-| Return minus SPY (percentage points) | -2.91 |
-| Current week net P&L (marked) | $-0.10 |
+| Total net P&L (marked) | $-1.83 |
+| Total return | -7.30% |
+| SPY passive return (observed period) | -4.75% |
+| Return minus SPY (percentage points) | -2.55 |
+| Current week net P&L (marked) | $-0.14 |
 | Weekly target (not guaranteed) | +$100.00 |
 | Progress against weekly target | -0.1% |
 | Realized P&L | $-1.19 |
-| Unrealized P&L, price marks | $-0.50 |
+| Unrealized P&L, price marks | $-0.64 |
 | Closed trades | 3 |
 | Winning trades | 1 |
 | Closed-trade win rate | 33.3% |

@@ -1,7 +1,7 @@
 {
   "benchmark": {
-    "last_close": 728.0800170898438,
-    "last_date": "2026-12-04",
+    "last_close": 721.1400146484375,
+    "last_date": "2026-12-07",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
@@ -157,6 +157,13 @@
       "equity": 23.3128,
       "stale_positions": [],
       "unrealized_pnl": -0.5007
+    },
+    {
+      "cash": 15.5118,
+      "date": "2026-12-07",
+      "equity": 23.1739,
+      "stale_positions": [],
+      "unrealized_pnl": -0.6397
     }
   ],
   "events": [
@@ -279,7 +286,7 @@
       "ticker": "POWW"
     }
   ],
-  "last_run_at_utc": "2026-12-05T08:58:56.299831+00:00",
+  "last_run_at_utc": "2026-12-08T02:29:34.907787+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -293,9 +300,9 @@
       "entry_cost": 8.3018,
       "entry_date": "2026-12-01",
       "entry_price": 4.1509,
-      "last_evaluated_date": "2026-12-04",
-      "last_mark_price": 3.930000066757202,
-      "sessions_held": 4,
+      "last_evaluated_date": "2026-12-07",
+      "last_mark_price": 3.859999895095825,
+      "sessions_held": 5,
       "shares": 2,
       "signal_date": "2026-11-30",
       "stop_price": 3.818828,
@@ -404,7 +411,7 @@
         "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-05T08:58:56.299831+00:00",
+    "last_observation_utc": "2026-12-08T02:29:34.907787+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
