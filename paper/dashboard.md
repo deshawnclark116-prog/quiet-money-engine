@@ -7,24 +7,24 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-07 |
+| Latest evaluation date | 2026-12-08 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $23.17 |
-| Cash | $15.51 |
-| Total net P&L (marked) | $-1.83 |
-| Total return | -7.30% |
-| SPY passive return (observed period) | -4.75% |
-| Return minus SPY (percentage points) | -2.55 |
-| Current week net P&L (marked) | $-0.14 |
+| Marked portfolio equity | $23.09 |
+| Cash | $23.09 |
+| Total net P&L (marked) | $-1.91 |
+| Total return | -7.63% |
+| SPY passive return (observed period) | -4.33% |
+| Return minus SPY (percentage points) | -3.30 |
+| Current week net P&L (marked) | $-0.22 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.1% |
-| Realized P&L | $-1.19 |
-| Unrealized P&L, price marks | $-0.64 |
-| Closed trades | 3 |
+| Progress against weekly target | -0.2% |
+| Realized P&L | $-1.91 |
+| Unrealized P&L, price marks | $+0.00 |
+| Closed trades | 4 |
 | Winning trades | 1 |
-| Closed-trade win rate | 33.3% |
+| Closed-trade win rate | 25.0% |
 | Max snapshot-to-snapshot drawdown | 8.13% |
-| Open positions | 1 |
+| Open positions | 0 |
 | Pending next-session entries | 0 |
 | Price feed errors | 0 |
 | Stale position marks | None |
@@ -35,7 +35,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Shares | Entry | Stop | Target | Opened |
 |---|---:|---:|---:|---:|---|
-| RERE | 2 | $4.1509 | $3.8188 | $4.8150 | 2026-12-01 |
+| None | — | — | — | — | — |
 
 ## Pending signals
 
@@ -47,6 +47,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Entry | Exit | Shares | Net P&L | Exit trigger |
 |---|---|---|---:|---:|---|
+| RERE | 2026-12-01 | 2026-12-08 | 2 | $-0.72 | protective_stop |
 | POWW | 2026-11-24 | 2026-12-03 | 5 | $+0.84 | time_exit |
 | AMPX | 2026-11-13 | 2026-11-16 | 1 | $-0.89 | gap_through_stop |
 | ACHR | 2026-11-13 | 2026-11-13 | 3 | $-1.14 | protective_stop |

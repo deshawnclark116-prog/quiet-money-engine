@@ -1,12 +1,12 @@
 {
   "benchmark": {
-    "last_close": 721.1400146484375,
-    "last_date": "2026-12-07",
+    "last_close": 724.3599853515625,
+    "last_date": "2026-12-08",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
   },
-  "cash": 15.511799,
+  "cash": 23.092173,
   "closed_trades": [
     {
       "entry_date": "2026-11-13",
@@ -43,6 +43,18 @@
       "shares": 5,
       "signal_date": "2026-11-23",
       "ticker": "POWW"
+    },
+    {
+      "entry_date": "2026-12-01",
+      "entry_price": 4.1509,
+      "exit_date": "2026-12-08",
+      "exit_price": 3.790187,
+      "exit_reason": "protective_stop",
+      "pnl_usd": -0.721426,
+      "return_pct": -8.69,
+      "shares": 2,
+      "signal_date": "2026-11-30",
+      "ticker": "RERE"
     }
   ],
   "equity_history": [
@@ -164,6 +176,13 @@
       "equity": 23.1739,
       "stale_positions": [],
       "unrealized_pnl": -0.6397
+    },
+    {
+      "cash": 23.0922,
+      "date": "2026-12-08",
+      "equity": 23.0922,
+      "stale_positions": [],
+      "unrealized_pnl": 0.0
     }
   ],
   "events": [
@@ -284,9 +303,23 @@
       "shares": 5,
       "signal_date": "2026-11-23",
       "ticker": "POWW"
+    },
+    {
+      "entry_date": "2026-12-01",
+      "entry_price": 4.1509,
+      "exit_date": "2026-12-08",
+      "exit_price": 3.790187,
+      "exit_reason": "protective_stop",
+      "kind": "EXIT",
+      "pnl_usd": -0.721426,
+      "return_pct": -8.69,
+      "seq": 12,
+      "shares": 2,
+      "signal_date": "2026-11-30",
+      "ticker": "RERE"
     }
   ],
-  "last_run_at_utc": "2026-12-08T11:50:06.855494+00:00",
+  "last_run_at_utc": "2026-12-08T23:44:03.665939+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -295,21 +328,7 @@
   },
   "mode": "PAPER_ONLY_NO_BROKER",
   "pending_entries": [],
-  "positions": {
-    "RERE": {
-      "entry_cost": 8.3018,
-      "entry_date": "2026-12-01",
-      "entry_price": 4.1509,
-      "last_evaluated_date": "2026-12-07",
-      "last_mark_price": 3.859999895095825,
-      "sessions_held": 5,
-      "shares": 2,
-      "signal_date": "2026-11-30",
-      "stop_price": 3.818828,
-      "target_price": 4.815044,
-      "ticker": "RERE"
-    }
-  },
+  "positions": {},
   "schema": 1,
   "signal_tape": {
     "events": [
@@ -411,7 +430,7 @@
         "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-08T11:50:06.855494+00:00",
+    "last_observation_utc": "2026-12-08T23:44:03.665939+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
