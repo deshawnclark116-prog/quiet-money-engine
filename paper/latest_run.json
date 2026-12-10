@@ -2,13 +2,13 @@
   "evaluation": {
     "cash": 23.092173,
     "closed": 4,
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "equity": 23.0922,
     "forward_shadow": {
       "new_signals": 0,
-      "newly_resolved": 0,
-      "pending": 3,
-      "resolved": 1,
+      "newly_resolved": 2,
+      "pending": 1,
+      "resolved": 3,
       "total_recorded": 4,
       "version": "prospective_shadow_entry_v1"
     },
