@@ -326,7 +326,7 @@
       "ticker": "RERE"
     }
   ],
-  "last_run_at_utc": "2026-12-10T05:20:32.998391+00:00",
+  "last_run_at_utc": "2026-12-10T11:27:25.960873+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -463,7 +463,7 @@
         "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-10T05:20:32.998391+00:00",
+    "last_observation_utc": "2026-12-10T11:27:25.960873+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
