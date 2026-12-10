@@ -6,16 +6,16 @@
     "equity": 23.0922,
     "forward_shadow": {
       "new_signals": 0,
-      "newly_resolved": 2,
+      "newly_resolved": 0,
       "pending": 1,
       "resolved": 3,
       "total_recorded": 4,
       "version": "prospective_shadow_entry_v1"
     },
-    "nonempty_feeds": 72,
+    "nonempty_feeds": 71,
     "open": 0,
     "pending": 0,
-    "scan_count": 73,
+    "scan_count": 72,
     "signals": [],
     "stale_positions": [],
     "unrealized_pnl": 0.0
