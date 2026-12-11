@@ -111,20 +111,33 @@
         "no_chase_8": true
       },
       "note": "Shadow only: not an executed or funded trade",
-      "outcome": null,
+      "observed_outcome_at_utc": "2026-12-11T06:05:42.329254+00:00",
+      "outcome": {
+        "entry_date": "2026-12-02",
+        "entry_gap_pct": -0.35842,
+        "entry_price": 2.80085,
+        "exit_date": "2026-12-10",
+        "exit_price": 2.6599,
+        "exit_reason": "time_exit",
+        "first_session_low_vs_signal_pct": -1.43369,
+        "net_return_pct": -5.0324,
+        "sessions_held": 7,
+        "signal_close": 2.79,
+        "status": "evaluated"
+      },
       "return_20d_pct": 15.76763,
       "return_5d_pct": 6.89655,
       "score": 8.7824,
       "signal_close": 2.79,
       "signal_date": "2026-12-01",
       "spy_return_5d_pct": 2.3204,
-      "status": "awaiting_seven_sessions",
+      "status": "evaluated",
       "ticker": "POWW",
       "volume_ratio": 2.00512,
       "was_selected_by_live_paper": false
     }
   ],
-  "last_observation_utc": "2026-12-10T15:20:53.742387+00:00",
+  "last_observation_utc": "2026-12-11T06:05:42.329254+00:00",
   "schema": 1,
   "version": "prospective_shadow_entry_v1"
 }
