@@ -135,9 +135,30 @@
       "ticker": "POWW",
       "volume_ratio": 2.00512,
       "was_selected_by_live_paper": false
+    },
+    {
+      "first_observed_utc": "2026-12-12T06:04:50.708375+00:00",
+      "hypotheses_recorded_before_outcomes": {
+        "both": false,
+        "incumbent": true,
+        "market_guard": false,
+        "no_chase_8": false
+      },
+      "note": "Shadow only: not an executed or funded trade",
+      "outcome": null,
+      "return_20d_pct": -8.44854,
+      "return_5d_pct": 8.36364,
+      "score": 13.7155,
+      "signal_close": 2.98,
+      "signal_date": "2026-12-11",
+      "spy_return_5d_pct": -3.13016,
+      "status": "awaiting_seven_sessions",
+      "ticker": "LCID",
+      "volume_ratio": 1.7004,
+      "was_selected_by_live_paper": true
     }
   ],
-  "last_observation_utc": "2026-12-11T16:20:18.683889+00:00",
+  "last_observation_utc": "2026-12-12T06:04:50.708375+00:00",
   "schema": 1,
   "version": "prospective_shadow_entry_v1"
 }

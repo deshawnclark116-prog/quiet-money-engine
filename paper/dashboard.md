@@ -7,14 +7,14 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-10 |
+| Latest evaluation date | 2026-12-11 |
 | Initial bankroll | $25.00 |
 | Marked portfolio equity | $23.09 |
 | Cash | $23.09 |
 | Total net P&L (marked) | $-1.91 |
 | Total return | -7.63% |
-| SPY passive return (observed period) | -7.08% |
-| Return minus SPY (percentage points) | -0.55 |
+| SPY passive return (observed period) | -6.85% |
+| Return minus SPY (percentage points) | -0.79 |
 | Current week net P&L (marked) | $-0.22 |
 | Weekly target (not guaranteed) | +$100.00 |
 | Progress against weekly target | -0.2% |
@@ -25,10 +25,10 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Closed-trade win rate | 25.0% |
 | Max snapshot-to-snapshot drawdown | 8.13% |
 | Open positions | 0 |
-| Pending next-session entries | 0 |
+| Pending next-session entries | 1 |
 | Price feed errors | 0 |
 | Stale position marks | None |
-| Forward research signals logged | 4 |
+| Forward research signals logged | 5 |
 | Shadow outcomes resolved | 4 |
 
 ## Open positions
@@ -41,7 +41,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Recorded session | Close when signaled |
 |---|---|---:|
-| None | — | — |
+| LCID | 2026-12-11 | $2.9800 |
 
 ## Most recent closed paper trades
 

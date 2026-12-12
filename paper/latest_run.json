@@ -2,21 +2,23 @@
   "evaluation": {
     "cash": 23.092173,
     "closed": 4,
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "equity": 23.0922,
     "forward_shadow": {
-      "new_signals": 0,
+      "new_signals": 1,
       "newly_resolved": 0,
-      "pending": 0,
+      "pending": 1,
       "resolved": 4,
-      "total_recorded": 4,
+      "total_recorded": 5,
       "version": "prospective_shadow_entry_v1"
     },
     "nonempty_feeds": 70,
     "open": 0,
-    "pending": 0,
+    "pending": 1,
     "scan_count": 71,
-    "signals": [],
+    "signals": [
+      "LCID"
+    ],
     "stale_positions": [],
     "unrealized_pnl": 0.0
   },
