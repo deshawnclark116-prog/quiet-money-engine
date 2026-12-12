@@ -5,7 +5,7 @@
     "date": "2026-12-11",
     "equity": 23.0922,
     "forward_shadow": {
-      "new_signals": 1,
+      "new_signals": 0,
       "newly_resolved": 0,
       "pending": 1,
       "resolved": 4,
@@ -16,9 +16,7 @@
     "open": 0,
     "pending": 1,
     "scan_count": 71,
-    "signals": [
-      "LCID"
-    ],
+    "signals": [],
     "stale_positions": [],
     "unrealized_pnl": 0.0
   },
