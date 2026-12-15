@@ -7,28 +7,28 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-11 |
+| Latest evaluation date | 2026-12-14 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $23.09 |
-| Cash | $23.09 |
-| Total net P&L (marked) | $-1.91 |
-| Total return | -7.63% |
-| SPY passive return (observed period) | -6.85% |
-| Return minus SPY (percentage points) | -0.79 |
-| Current week net P&L (marked) | $-0.22 |
+| Marked portfolio equity | $22.02 |
+| Cash | $22.02 |
+| Total net P&L (marked) | $-2.98 |
+| Total return | -11.90% |
+| SPY passive return (observed period) | -7.88% |
+| Return minus SPY (percentage points) | -4.02 |
+| Current week net P&L (marked) | $-1.07 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.2% |
-| Realized P&L | $-1.91 |
+| Progress against weekly target | -1.1% |
+| Realized P&L | $-2.98 |
 | Unrealized P&L, price marks | $+0.00 |
-| Closed trades | 4 |
+| Closed trades | 5 |
 | Winning trades | 1 |
-| Closed-trade win rate | 25.0% |
-| Max snapshot-to-snapshot drawdown | 8.13% |
+| Closed-trade win rate | 20.0% |
+| Max snapshot-to-snapshot drawdown | 11.90% |
 | Open positions | 0 |
 | Pending next-session entries | 1 |
 | Price feed errors | 0 |
 | Stale position marks | None |
-| Forward research signals logged | 5 |
+| Forward research signals logged | 6 |
 | Shadow outcomes resolved | 4 |
 
 ## Open positions
@@ -41,12 +41,13 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Recorded session | Close when signaled |
 |---|---|---:|
-| LCID | 2026-12-11 | $2.9800 |
+| ASYS | 2026-12-14 | $12.7000 |
 
 ## Most recent closed paper trades
 
 | Ticker | Entry | Exit | Shares | Net P&L | Exit trigger |
 |---|---|---|---:|---:|---|
+| LCID | 2026-12-14 | 2026-12-14 | 4 | $-1.07 | protective_stop |
 | RERE | 2026-12-01 | 2026-12-08 | 2 | $-0.72 | protective_stop |
 | POWW | 2026-11-24 | 2026-12-03 | 5 | $+0.84 | time_exit |
 | AMPX | 2026-11-13 | 2026-11-16 | 1 | $-0.89 | gap_through_stop |

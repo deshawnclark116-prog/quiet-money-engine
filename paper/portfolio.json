@@ -1,12 +1,12 @@
 {
   "benchmark": {
-    "last_close": 705.2899780273438,
-    "last_date": "2026-12-11",
+    "last_close": 697.4299926757812,
+    "last_date": "2026-12-14",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
   },
-  "cash": 23.092173,
+  "cash": 22.024042,
   "closed_trades": [
     {
       "entry_date": "2026-11-13",
@@ -55,6 +55,18 @@
       "shares": 2,
       "signal_date": "2026-11-30",
       "ticker": "RERE"
+    },
+    {
+      "entry_date": "2026-12-14",
+      "entry_price": 3.072875,
+      "exit_date": "2026-12-14",
+      "exit_price": 2.805842,
+      "exit_reason": "protective_stop",
+      "pnl_usd": -1.068131,
+      "return_pct": -8.69,
+      "shares": 4,
+      "signal_date": "2026-12-11",
+      "ticker": "LCID"
     }
   ],
   "equity_history": [
@@ -204,6 +216,13 @@
       "equity": 23.0922,
       "stale_positions": [],
       "unrealized_pnl": 0.0
+    },
+    {
+      "cash": 22.024,
+      "date": "2026-12-14",
+      "equity": 22.024,
+      "stale_positions": [],
+      "unrealized_pnl": 0.0
     }
   ],
   "events": [
@@ -347,12 +366,46 @@
       "signal_date": "2026-12-11",
       "signal_type": "unvalidated_price_volume_acceleration",
       "ticker": "LCID"
+    },
+    {
+      "entry_cost": 12.2915,
+      "entry_date": "2026-12-14",
+      "entry_price": 3.072875,
+      "kind": "ENTRY",
+      "seq": 14,
+      "shares": 4,
+      "signal_date": "2026-12-11",
+      "ticker": "LCID"
+    },
+    {
+      "entry_date": "2026-12-14",
+      "entry_price": 3.072875,
+      "exit_date": "2026-12-14",
+      "exit_price": 2.805842,
+      "exit_reason": "protective_stop",
+      "kind": "EXIT",
+      "pnl_usd": -1.068131,
+      "return_pct": -8.69,
+      "seq": 15,
+      "shares": 4,
+      "signal_date": "2026-12-11",
+      "ticker": "LCID"
+    },
+    {
+      "kind": "SIGNAL",
+      "score": 13.1287,
+      "seq": 16,
+      "signal_close": 12.699999809265137,
+      "signal_date": "2026-12-14",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "ASYS"
     }
   ],
-  "last_run_at_utc": "2026-12-12T15:33:30.926691+00:00",
+  "last_run_at_utc": "2026-12-15T10:17:14.254724+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
+    "ASYS": "2026-12-14",
     "LCID": "2026-12-11",
     "POWW": "2026-11-23",
     "RERE": "2026-11-30"
@@ -360,11 +413,11 @@
   "mode": "PAPER_ONLY_NO_BROKER",
   "pending_entries": [
     {
-      "score": 13.7155,
-      "signal_close": 2.9800000190734863,
-      "signal_date": "2026-12-11",
+      "score": 13.1287,
+      "signal_close": 12.699999809265137,
+      "signal_date": "2026-12-14",
       "signal_type": "unvalidated_price_volume_acceleration",
-      "ticker": "LCID"
+      "ticker": "ASYS"
     }
   ],
   "positions": {},
@@ -527,9 +580,30 @@
         "ticker": "LCID",
         "volume_ratio": 1.7004,
         "was_selected_by_live_paper": true
+      },
+      {
+        "first_observed_utc": "2026-12-15T10:17:14.254724+00:00",
+        "hypotheses_recorded_before_outcomes": {
+          "both": false,
+          "incumbent": true,
+          "market_guard": false,
+          "no_chase_8": false
+        },
+        "note": "Shadow only: not an executed or funded trade",
+        "outcome": null,
+        "return_20d_pct": 5.21955,
+        "return_5d_pct": 8.91938,
+        "score": 13.1287,
+        "signal_close": 12.7,
+        "signal_date": "2026-12-14",
+        "spy_return_5d_pct": -3.28785,
+        "status": "awaiting_seven_sessions",
+        "ticker": "ASYS",
+        "volume_ratio": 2.42762,
+        "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-12T15:33:30.926691+00:00",
+    "last_observation_utc": "2026-12-15T10:17:14.254724+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
