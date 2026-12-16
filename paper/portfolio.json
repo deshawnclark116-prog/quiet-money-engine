@@ -1,7 +1,7 @@
 {
   "benchmark": {
-    "last_close": 688.5700073242188,
-    "last_date": "2026-12-15",
+    "last_close": 696.1500244140625,
+    "last_date": "2026-12-16",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
@@ -230,6 +230,13 @@
       "equity": 21.7332,
       "stale_positions": [],
       "unrealized_pnl": -0.2908
+    },
+    {
+      "cash": 9.1583,
+      "date": "2026-12-16",
+      "equity": 22.7853,
+      "stale_positions": [],
+      "unrealized_pnl": 0.7612
     }
   ],
   "events": [
@@ -418,7 +425,7 @@
       "ticker": "ASYS"
     }
   ],
-  "last_run_at_utc": "2026-12-16T21:21:02.126966+00:00",
+  "last_run_at_utc": "2026-12-16T22:24:52.735125+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -434,9 +441,9 @@
       "entry_cost": 12.865775,
       "entry_date": "2026-12-15",
       "entry_price": 12.865775,
-      "last_evaluated_date": "2026-12-15",
-      "last_mark_price": 12.670000076293945,
-      "sessions_held": 1,
+      "last_evaluated_date": "2026-12-16",
+      "last_mark_price": 13.729999542236328,
+      "sessions_held": 2,
       "shares": 1,
       "signal_date": "2026-12-14",
       "stop_price": 11.836513,
@@ -647,7 +654,7 @@
         "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-16T21:21:02.126966+00:00",
+    "last_observation_utc": "2026-12-16T22:24:52.735125+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
