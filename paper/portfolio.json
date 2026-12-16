@@ -1,12 +1,12 @@
 {
   "benchmark": {
-    "last_close": 697.4299926757812,
-    "last_date": "2026-12-14",
+    "last_close": 688.5700073242188,
+    "last_date": "2026-12-15",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
   },
-  "cash": 22.024042,
+  "cash": 9.158267,
   "closed_trades": [
     {
       "entry_date": "2026-11-13",
@@ -223,6 +223,13 @@
       "equity": 22.024,
       "stale_positions": [],
       "unrealized_pnl": 0.0
+    },
+    {
+      "cash": 9.1583,
+      "date": "2026-12-15",
+      "equity": 21.7332,
+      "stale_positions": [],
+      "unrealized_pnl": -0.2908
     }
   ],
   "events": [
@@ -399,9 +406,19 @@
       "signal_date": "2026-12-14",
       "signal_type": "unvalidated_price_volume_acceleration",
       "ticker": "ASYS"
+    },
+    {
+      "entry_cost": 12.865775,
+      "entry_date": "2026-12-15",
+      "entry_price": 12.865775,
+      "kind": "ENTRY",
+      "seq": 17,
+      "shares": 1,
+      "signal_date": "2026-12-14",
+      "ticker": "ASYS"
     }
   ],
-  "last_run_at_utc": "2026-12-16T12:19:27.984307+00:00",
+  "last_run_at_utc": "2026-12-16T21:21:02.126966+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -411,16 +428,22 @@
     "RERE": "2026-11-30"
   },
   "mode": "PAPER_ONLY_NO_BROKER",
-  "pending_entries": [
-    {
-      "score": 13.1287,
-      "signal_close": 12.699999809265137,
+  "pending_entries": [],
+  "positions": {
+    "ASYS": {
+      "entry_cost": 12.865775,
+      "entry_date": "2026-12-15",
+      "entry_price": 12.865775,
+      "last_evaluated_date": "2026-12-15",
+      "last_mark_price": 12.670000076293945,
+      "sessions_held": 1,
+      "shares": 1,
       "signal_date": "2026-12-14",
-      "signal_type": "unvalidated_price_volume_acceleration",
+      "stop_price": 11.836513,
+      "target_price": 14.9243,
       "ticker": "ASYS"
     }
-  ],
-  "positions": {},
+  },
   "schema": 1,
   "signal_tape": {
     "events": [
@@ -601,9 +624,30 @@
         "ticker": "ASYS",
         "volume_ratio": 2.42762,
         "was_selected_by_live_paper": true
+      },
+      {
+        "first_observed_utc": "2026-12-16T21:21:02.126966+00:00",
+        "hypotheses_recorded_before_outcomes": {
+          "both": false,
+          "incumbent": true,
+          "market_guard": false,
+          "no_chase_8": false
+        },
+        "note": "Shadow only: not an executed or funded trade",
+        "outcome": null,
+        "return_20d_pct": 8.66209,
+        "return_5d_pct": 11.72839,
+        "score": 15.2862,
+        "signal_close": 12.67,
+        "signal_date": "2026-12-15",
+        "spy_return_5d_pct": -4.94091,
+        "status": "awaiting_seven_sessions",
+        "ticker": "ASYS",
+        "volume_ratio": 2.50068,
+        "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-16T12:19:27.984307+00:00",
+    "last_observation_utc": "2026-12-16T21:21:02.126966+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
