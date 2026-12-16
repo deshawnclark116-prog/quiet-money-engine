@@ -401,7 +401,7 @@
       "ticker": "ASYS"
     }
   ],
-  "last_run_at_utc": "2026-12-16T10:16:04.275522+00:00",
+  "last_run_at_utc": "2026-12-16T12:19:27.984307+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -603,7 +603,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-16T10:16:04.275522+00:00",
+    "last_observation_utc": "2026-12-16T12:19:27.984307+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
