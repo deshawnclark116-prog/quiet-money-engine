@@ -9,25 +9,25 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 |---|---:|
 | Latest evaluation date | 2026-12-17 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $22.79 |
-| Cash | $9.16 |
-| Total net P&L (marked) | $-2.21 |
-| Total return | -8.86% |
-| SPY passive return (observed period) | -8.05% |
-| Return minus SPY (percentage points) | -0.81 |
-| Current week net P&L (marked) | $-0.31 |
+| Marked portfolio equity | $23.97 |
+| Cash | $23.97 |
+| Total net P&L (marked) | $-1.03 |
+| Total return | -4.12% |
+| SPY passive return (observed period) | -5.02% |
+| Return minus SPY (percentage points) | +0.90 |
+| Current week net P&L (marked) | $+0.88 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.3% |
-| Realized P&L | $-2.98 |
-| Unrealized P&L, price marks | $+0.76 |
-| Closed trades | 5 |
-| Winning trades | 1 |
-| Closed-trade win rate | 20.0% |
+| Progress against weekly target | 0.9% |
+| Realized P&L | $-1.03 |
+| Unrealized P&L, price marks | $+0.00 |
+| Closed trades | 6 |
+| Winning trades | 2 |
+| Closed-trade win rate | 33.3% |
 | Max snapshot-to-snapshot drawdown | 13.07% |
-| Open positions | 1 |
+| Open positions | 0 |
 | Pending next-session entries | 0 |
 | Price feed errors | 0 |
-| Stale position marks | ASYS |
+| Stale position marks | None |
 | Forward research signals logged | 7 |
 | Shadow outcomes resolved | 4 |
 
@@ -35,7 +35,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Shares | Entry | Stop | Target | Opened |
 |---|---:|---:|---:|---:|---|
-| ASYS | 1 | $12.8658 | $11.8365 | $14.9243 | 2026-12-15 |
+| None | — | — | — | — | — |
 
 ## Pending signals
 
@@ -47,6 +47,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Entry | Exit | Shares | Net P&L | Exit trigger |
 |---|---|---|---:|---:|---|
+| ASYS | 2026-12-15 | 2026-12-17 | 1 | $+1.95 | profit_target |
 | LCID | 2026-12-14 | 2026-12-14 | 4 | $-1.07 | protective_stop |
 | RERE | 2026-12-01 | 2026-12-08 | 2 | $-0.72 | protective_stop |
 | POWW | 2026-11-24 | 2026-12-03 | 5 | $+0.84 | time_exit |

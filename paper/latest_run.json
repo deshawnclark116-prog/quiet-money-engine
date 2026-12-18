@@ -1,9 +1,9 @@
 {
   "evaluation": {
-    "cash": 9.158267,
-    "closed": 5,
+    "cash": 23.970635,
+    "closed": 6,
     "date": "2026-12-17",
-    "equity": 22.7853,
+    "equity": 23.9706,
     "forward_shadow": {
       "new_signals": 0,
       "newly_resolved": 0,
@@ -13,14 +13,12 @@
       "version": "prospective_shadow_entry_v1"
     },
     "nonempty_feeds": 71,
-    "open": 1,
+    "open": 0,
     "pending": 0,
     "scan_count": 72,
     "signals": [],
-    "stale_positions": [
-      "ASYS"
-    ],
-    "unrealized_pnl": 0.7612
+    "stale_positions": [],
+    "unrealized_pnl": 0.0
   },
   "paper_only": true,
   "source": "daily_bars_not_real_time_bid_ask",
