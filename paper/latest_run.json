@@ -5,18 +5,20 @@
     "date": "2026-12-17",
     "equity": 23.9706,
     "forward_shadow": {
-      "new_signals": 0,
+      "new_signals": 1,
       "newly_resolved": 0,
-      "pending": 3,
+      "pending": 4,
       "resolved": 4,
-      "total_recorded": 7,
+      "total_recorded": 8,
       "version": "prospective_shadow_entry_v1"
     },
     "nonempty_feeds": 71,
     "open": 0,
-    "pending": 0,
+    "pending": 1,
     "scan_count": 72,
-    "signals": [],
+    "signals": [
+      "WVE"
+    ],
     "stale_positions": [],
     "unrealized_pnl": 0.0
   },

@@ -456,19 +456,37 @@
       "shares": 1,
       "signal_date": "2026-12-14",
       "ticker": "ASYS"
+    },
+    {
+      "kind": "SIGNAL",
+      "score": 10.017,
+      "seq": 19,
+      "signal_close": 3.0999999046325684,
+      "signal_date": "2026-12-17",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "WVE"
     }
   ],
-  "last_run_at_utc": "2026-12-18T02:37:06.332744+00:00",
+  "last_run_at_utc": "2026-12-18T06:30:58.653118+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
     "ASYS": "2026-12-14",
     "LCID": "2026-12-11",
     "POWW": "2026-11-23",
-    "RERE": "2026-11-30"
+    "RERE": "2026-11-30",
+    "WVE": "2026-12-17"
   },
   "mode": "PAPER_ONLY_NO_BROKER",
-  "pending_entries": [],
+  "pending_entries": [
+    {
+      "score": 10.017,
+      "signal_close": 3.0999999046325684,
+      "signal_date": "2026-12-17",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "WVE"
+    }
+  ],
   "positions": {},
   "schema": 1,
   "signal_tape": {
@@ -671,9 +689,30 @@
         "ticker": "ASYS",
         "volume_ratio": 2.50068,
         "was_selected_by_live_paper": false
+      },
+      {
+        "first_observed_utc": "2026-12-18T06:30:58.653118+00:00",
+        "hypotheses_recorded_before_outcomes": {
+          "both": false,
+          "incumbent": true,
+          "market_guard": true,
+          "no_chase_8": false
+        },
+        "note": "Shadow only: not an executed or funded trade",
+        "outcome": null,
+        "return_20d_pct": 11.91335,
+        "return_5d_pct": 10.32028,
+        "score": 10.017,
+        "signal_close": 3.1,
+        "signal_date": "2026-12-17",
+        "spy_return_5d_pct": 2.22317,
+        "status": "awaiting_seven_sessions",
+        "ticker": "WVE",
+        "volume_ratio": 1.32604,
+        "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-18T02:37:06.332744+00:00",
+    "last_observation_utc": "2026-12-18T06:30:58.653118+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },

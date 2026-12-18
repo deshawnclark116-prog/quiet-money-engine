@@ -25,10 +25,10 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Closed-trade win rate | 33.3% |
 | Max snapshot-to-snapshot drawdown | 13.07% |
 | Open positions | 0 |
-| Pending next-session entries | 0 |
+| Pending next-session entries | 1 |
 | Price feed errors | 0 |
 | Stale position marks | None |
-| Forward research signals logged | 7 |
+| Forward research signals logged | 8 |
 | Shadow outcomes resolved | 4 |
 
 ## Open positions
@@ -41,7 +41,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Recorded session | Close when signaled |
 |---|---|---:|
-| None | — | — |
+| WVE | 2026-12-17 | $3.1000 |
 
 ## Most recent closed paper trades
 
