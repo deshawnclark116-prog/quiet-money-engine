@@ -237,6 +237,15 @@
       "equity": 22.7853,
       "stale_positions": [],
       "unrealized_pnl": 0.7612
+    },
+    {
+      "cash": 9.1583,
+      "date": "2026-12-17",
+      "equity": 22.7853,
+      "stale_positions": [
+        "ASYS"
+      ],
+      "unrealized_pnl": 0.7612
     }
   ],
   "events": [
@@ -425,7 +434,7 @@
       "ticker": "ASYS"
     }
   ],
-  "last_run_at_utc": "2026-12-17T19:25:52.429556+00:00",
+  "last_run_at_utc": "2026-12-18T01:03:22.291528+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -654,7 +663,7 @@
         "was_selected_by_live_paper": false
       }
     ],
-    "last_observation_utc": "2026-12-17T19:25:52.429556+00:00",
+    "last_observation_utc": "2026-12-18T01:03:22.291528+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
