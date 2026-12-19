@@ -256,6 +256,13 @@
       "equity": 23.9706,
       "stale_positions": [],
       "unrealized_pnl": 0.0
+    },
+    {
+      "cash": 23.9706,
+      "date": "2026-12-18",
+      "equity": 23.9706,
+      "stale_positions": [],
+      "unrealized_pnl": 0.0
     }
   ],
   "events": [
@@ -467,7 +474,7 @@
       "ticker": "WVE"
     }
   ],
-  "last_run_at_utc": "2026-12-18T19:19:52.471387+00:00",
+  "last_run_at_utc": "2026-12-19T00:55:55.582286+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -712,7 +719,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-18T19:19:52.471387+00:00",
+    "last_observation_utc": "2026-12-19T00:55:55.582286+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },

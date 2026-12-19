@@ -7,7 +7,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-17 |
+| Latest evaluation date | 2026-12-18 |
 | Initial bankroll | $25.00 |
 | Marked portfolio equity | $23.97 |
 | Cash | $23.97 |
