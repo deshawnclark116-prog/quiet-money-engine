@@ -5,7 +5,7 @@
     "date": "2026-12-18",
     "equity": 22.92,
     "forward_shadow": {
-      "new_signals": 1,
+      "new_signals": 0,
       "newly_resolved": 0,
       "pending": 5,
       "resolved": 4,
