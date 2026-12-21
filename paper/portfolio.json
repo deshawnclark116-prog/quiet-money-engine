@@ -1,7 +1,7 @@
 {
   "benchmark": {
-    "last_close": 727.3900146484375,
-    "last_date": "2026-12-18",
+    "last_close": 731.47998046875,
+    "last_date": "2026-12-21",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
@@ -275,6 +275,13 @@
       "equity": 22.92,
       "stale_positions": [],
       "unrealized_pnl": 0.0
+    },
+    {
+      "cash": 22.92,
+      "date": "2026-12-21",
+      "equity": 22.92,
+      "stale_positions": [],
+      "unrealized_pnl": 0.0
     }
   ],
   "events": [
@@ -508,20 +515,38 @@
       "shares": 4,
       "signal_date": "2026-12-17",
       "ticker": "WVE"
+    },
+    {
+      "kind": "SIGNAL",
+      "score": 5.8242,
+      "seq": 22,
+      "signal_close": 10.880000114440918,
+      "signal_date": "2026-12-21",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "NMRK"
     }
   ],
-  "last_run_at_utc": "2026-12-21T21:15:45.381986+00:00",
+  "last_run_at_utc": "2026-12-21T22:18:06.412361+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
     "ASYS": "2026-12-14",
     "LCID": "2026-12-11",
+    "NMRK": "2026-12-21",
     "POWW": "2026-11-23",
     "RERE": "2026-11-30",
     "WVE": "2026-12-17"
   },
   "mode": "PAPER_ONLY_NO_BROKER",
-  "pending_entries": [],
+  "pending_entries": [
+    {
+      "score": 5.8242,
+      "signal_close": 10.880000114440918,
+      "signal_date": "2026-12-21",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "NMRK"
+    }
+  ],
   "positions": {},
   "schema": 1,
   "signal_tape": {
@@ -766,9 +791,30 @@
         "ticker": "WVE",
         "volume_ratio": 1.29001,
         "was_selected_by_live_paper": false
+      },
+      {
+        "first_observed_utc": "2026-12-21T22:18:06.412361+00:00",
+        "hypotheses_recorded_before_outcomes": {
+          "both": true,
+          "incumbent": true,
+          "market_guard": true,
+          "no_chase_8": true
+        },
+        "note": "Shadow only: not an executed or funded trade",
+        "outcome": null,
+        "return_20d_pct": 12.16495,
+        "return_5d_pct": 5.3243,
+        "score": 5.8242,
+        "signal_close": 10.88,
+        "signal_date": "2026-12-21",
+        "spy_return_5d_pct": 4.88221,
+        "status": "awaiting_seven_sessions",
+        "ticker": "NMRK",
+        "volume_ratio": 1.46033,
+        "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-21T21:15:45.381986+00:00",
+    "last_observation_utc": "2026-12-21T22:18:06.412361+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
