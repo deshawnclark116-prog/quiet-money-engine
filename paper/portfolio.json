@@ -526,7 +526,7 @@
       "ticker": "NMRK"
     }
   ],
-  "last_run_at_utc": "2026-12-21T22:18:06.412361+00:00",
+  "last_run_at_utc": "2026-12-22T04:03:59.068718+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -814,7 +814,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-21T22:18:06.412361+00:00",
+    "last_observation_utc": "2026-12-22T04:03:59.068718+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
