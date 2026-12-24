@@ -1,24 +1,26 @@
 {
   "evaluation": {
-    "cash": 22.920014,
+    "cash": 12.039014,
     "closed": 7,
-    "date": "2026-12-22",
-    "equity": 22.92,
+    "date": "2026-12-23",
+    "equity": 22.5198,
     "forward_shadow": {
       "new_signals": 0,
-      "newly_resolved": 0,
-      "pending": 6,
-      "resolved": 4,
+      "newly_resolved": 1,
+      "pending": 5,
+      "resolved": 5,
       "total_recorded": 10,
       "version": "prospective_shadow_entry_v1"
     },
     "nonempty_feeds": 72,
-    "open": 0,
-    "pending": 1,
+    "open": 1,
+    "pending": 0,
     "scan_count": 73,
     "signals": [],
-    "stale_positions": [],
-    "unrealized_pnl": 0.0
+    "stale_positions": [
+      "NMRK"
+    ],
+    "unrealized_pnl": -0.4002
   },
   "paper_only": true,
   "source": "daily_bars_not_real_time_bid_ask",
