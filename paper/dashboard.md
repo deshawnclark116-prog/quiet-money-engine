@@ -13,8 +13,8 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Cash | $12.04 |
 | Total net P&L (marked) | $-2.48 |
 | Total return | -9.92% |
-| SPY passive return (observed period) | -3.39% |
-| Return minus SPY (percentage points) | -6.53 |
+| SPY passive return (observed period) | -3.00% |
+| Return minus SPY (percentage points) | -6.93 |
 | Current week net P&L (marked) | $-0.40 |
 | Weekly target (not guaranteed) | +$100.00 |
 | Progress against weekly target | -0.4% |
@@ -29,7 +29,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Price feed errors | 0 |
 | Stale position marks | NMRK |
 | Forward research signals logged | 10 |
-| Shadow outcomes resolved | 5 |
+| Shadow outcomes resolved | 6 |
 
 ## Open positions
 

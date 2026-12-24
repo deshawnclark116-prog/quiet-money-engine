@@ -7,15 +7,15 @@
     "forward_shadow": {
       "new_signals": 0,
       "newly_resolved": 1,
-      "pending": 5,
-      "resolved": 5,
+      "pending": 4,
+      "resolved": 6,
       "total_recorded": 10,
       "version": "prospective_shadow_entry_v1"
     },
-    "nonempty_feeds": 72,
+    "nonempty_feeds": 71,
     "open": 1,
     "pending": 0,
-    "scan_count": 73,
+    "scan_count": 72,
     "signals": [],
     "stale_positions": [
       "NMRK"

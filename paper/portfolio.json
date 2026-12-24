@@ -1,7 +1,7 @@
 {
   "benchmark": {
-    "last_close": 731.47998046875,
-    "last_date": "2026-12-21",
+    "last_close": 734.4400024414062,
+    "last_date": "2026-12-23",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
@@ -552,7 +552,7 @@
       "ticker": "NMRK"
     }
   ],
-  "last_run_at_utc": "2026-12-24T02:14:41.325489+00:00",
+  "last_run_at_utc": "2026-12-24T03:36:19.586939+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -762,14 +762,27 @@
           "no_chase_8": false
         },
         "note": "Shadow only: not an executed or funded trade",
-        "outcome": null,
+        "observed_outcome_at_utc": "2026-12-24T03:36:19.586939+00:00",
+        "outcome": {
+          "entry_date": "2026-12-15",
+          "entry_gap_pct": 0.55119,
+          "entry_price": 12.865775,
+          "exit_date": "2026-12-17",
+          "exit_price": 14.812367,
+          "exit_reason": "profit_target",
+          "first_session_low_vs_signal_pct": -0.70866,
+          "net_return_pct": 15.13,
+          "sessions_held": 3,
+          "signal_close": 12.7,
+          "status": "evaluated"
+        },
         "return_20d_pct": 5.21955,
         "return_5d_pct": 8.91938,
         "score": 13.1287,
         "signal_close": 12.7,
         "signal_date": "2026-12-14",
         "spy_return_5d_pct": -3.28785,
-        "status": "awaiting_seven_sessions",
+        "status": "evaluated",
         "ticker": "ASYS",
         "volume_ratio": 2.42762,
         "was_selected_by_live_paper": true
@@ -859,7 +872,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-24T02:14:41.325489+00:00",
+    "last_observation_utc": "2026-12-24T03:36:19.586939+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
