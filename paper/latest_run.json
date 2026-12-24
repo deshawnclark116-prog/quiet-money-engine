@@ -3,10 +3,10 @@
     "cash": 12.039014,
     "closed": 7,
     "date": "2026-12-23",
-    "equity": 22.5198,
+    "equity": 22.4801,
     "forward_shadow": {
       "new_signals": 0,
-      "newly_resolved": 1,
+      "newly_resolved": 0,
       "pending": 4,
       "resolved": 6,
       "total_recorded": 10,
@@ -17,10 +17,8 @@
     "pending": 0,
     "scan_count": 72,
     "signals": [],
-    "stale_positions": [
-      "NMRK"
-    ],
-    "unrealized_pnl": -0.4002
+    "stale_positions": [],
+    "unrealized_pnl": -0.4399
   },
   "paper_only": true,
   "source": "daily_bars_not_real_time_bid_ask",
