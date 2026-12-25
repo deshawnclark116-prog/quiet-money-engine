@@ -6,7 +6,7 @@
     "equity": 22.7183,
     "forward_shadow": {
       "new_signals": 0,
-      "newly_resolved": 1,
+      "newly_resolved": 0,
       "pending": 3,
       "resolved": 7,
       "total_recorded": 10,
