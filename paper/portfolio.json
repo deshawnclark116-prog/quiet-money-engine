@@ -1,7 +1,7 @@
 {
   "benchmark": {
-    "last_close": 740.22998046875,
-    "last_date": "2026-12-24",
+    "last_close": 738.5800170898438,
+    "last_date": "2026-12-28",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
@@ -303,6 +303,13 @@
       "equity": 22.7183,
       "stale_positions": [],
       "unrealized_pnl": -0.2017
+    },
+    {
+      "cash": 12.039,
+      "date": "2026-12-28",
+      "equity": 22.7878,
+      "stale_positions": [],
+      "unrealized_pnl": -0.1322
     }
   ],
   "events": [
@@ -555,29 +562,47 @@
       "shares": 1,
       "signal_date": "2026-12-21",
       "ticker": "NMRK"
+    },
+    {
+      "kind": "SIGNAL",
+      "score": 9.5862,
+      "seq": 24,
+      "signal_close": 6.309999942779541,
+      "signal_date": "2026-12-28",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "NMFC"
     }
   ],
-  "last_run_at_utc": "2026-12-26T07:12:49.997785+00:00",
+  "last_run_at_utc": "2026-12-28T22:54:14.686655+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
     "ASYS": "2026-12-14",
     "LCID": "2026-12-11",
+    "NMFC": "2026-12-28",
     "NMRK": "2026-12-21",
     "POWW": "2026-11-23",
     "RERE": "2026-11-30",
     "WVE": "2026-12-17"
   },
   "mode": "PAPER_ONLY_NO_BROKER",
-  "pending_entries": [],
+  "pending_entries": [
+    {
+      "score": 9.5862,
+      "signal_close": 6.309999942779541,
+      "signal_date": "2026-12-28",
+      "signal_type": "unvalidated_price_volume_acceleration",
+      "ticker": "NMFC"
+    }
+  ],
   "positions": {
     "NMRK": {
       "entry_cost": 10.881,
       "entry_date": "2026-12-22",
       "entry_price": 10.881,
-      "last_evaluated_date": "2026-12-24",
-      "last_mark_price": 10.760000228881836,
-      "sessions_held": 3,
+      "last_evaluated_date": "2026-12-28",
+      "last_mark_price": 10.829999923706055,
+      "sessions_held": 4,
       "shares": 1,
       "signal_date": "2026-12-21",
       "stop_price": 10.01052,
@@ -888,9 +913,30 @@
         "ticker": "NMRK",
         "volume_ratio": 1.46033,
         "was_selected_by_live_paper": true
+      },
+      {
+        "first_observed_utc": "2026-12-28T22:54:14.686655+00:00",
+        "hypotheses_recorded_before_outcomes": {
+          "both": true,
+          "incumbent": true,
+          "market_guard": true,
+          "no_chase_8": true
+        },
+        "note": "Shadow only: not an executed or funded trade",
+        "outcome": null,
+        "return_20d_pct": -8.55073,
+        "return_5d_pct": 3.95387,
+        "score": 9.5862,
+        "signal_close": 6.31,
+        "signal_date": "2026-12-28",
+        "spy_return_5d_pct": 1.53838,
+        "status": "awaiting_seven_sessions",
+        "ticker": "NMFC",
+        "volume_ratio": 1.38988,
+        "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-26T07:12:49.997785+00:00",
+    "last_observation_utc": "2026-12-28T22:54:14.686655+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
