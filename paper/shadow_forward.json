@@ -247,14 +247,27 @@
         "no_chase_8": false
       },
       "note": "Shadow only: not an executed or funded trade",
-      "outcome": null,
+      "observed_outcome_at_utc": "2026-12-29T21:37:51.674370+00:00",
+      "outcome": {
+        "entry_date": "2026-12-18",
+        "entry_gap_pct": -3.2258,
+        "entry_price": 3.0225,
+        "exit_date": "2026-12-18",
+        "exit_price": 2.759845,
+        "exit_reason": "protective_stop",
+        "first_session_low_vs_signal_pct": -11.29032,
+        "net_return_pct": -8.69,
+        "sessions_held": 1,
+        "signal_close": 3.1,
+        "status": "evaluated"
+      },
       "return_20d_pct": 11.91335,
       "return_5d_pct": 10.32028,
       "score": 10.017,
       "signal_close": 3.1,
       "signal_date": "2026-12-17",
       "spy_return_5d_pct": 2.22317,
-      "status": "awaiting_seven_sessions",
+      "status": "evaluated",
       "ticker": "WVE",
       "volume_ratio": 1.32604,
       "was_selected_by_live_paper": true
@@ -323,7 +336,7 @@
       "was_selected_by_live_paper": true
     }
   ],
-  "last_observation_utc": "2026-12-29T20:23:10.448100+00:00",
+  "last_observation_utc": "2026-12-29T21:37:51.674370+00:00",
   "schema": 1,
   "version": "prospective_shadow_entry_v1"
 }
