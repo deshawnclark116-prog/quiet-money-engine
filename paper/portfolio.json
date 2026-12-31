@@ -1,7 +1,7 @@
 {
   "benchmark": {
-    "last_close": 736.27001953125,
-    "last_date": "2026-12-29",
+    "last_close": 729.6099853515625,
+    "last_date": "2026-12-30",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
@@ -321,12 +321,9 @@
     {
       "cash": 5.6817,
       "date": "2026-12-30",
-      "equity": 22.7031,
-      "stale_positions": [
-        "NMFC",
-        "NMRK"
-      ],
-      "unrealized_pnl": -0.2169
+      "equity": 22.4152,
+      "stale_positions": [],
+      "unrealized_pnl": -0.5048
     }
   ],
   "events": [
@@ -600,7 +597,7 @@
       "ticker": "NMFC"
     }
   ],
-  "last_run_at_utc": "2026-12-31T02:01:42.895372+00:00",
+  "last_run_at_utc": "2026-12-31T03:48:37.500394+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -619,9 +616,9 @@
       "entry_cost": 6.357325,
       "entry_date": "2026-12-29",
       "entry_price": 6.357325,
-      "last_evaluated_date": "2026-12-29",
-      "last_mark_price": 6.28000020980835,
-      "sessions_held": 1,
+      "last_evaluated_date": "2026-12-30",
+      "last_mark_price": 6.21999979019165,
+      "sessions_held": 2,
       "shares": 1,
       "signal_date": "2026-12-28",
       "stop_price": 5.848739,
@@ -632,9 +629,9 @@
       "entry_cost": 10.881,
       "entry_date": "2026-12-22",
       "entry_price": 10.881,
-      "last_evaluated_date": "2026-12-29",
-      "last_mark_price": 10.869999885559082,
-      "sessions_held": 5,
+      "last_evaluated_date": "2026-12-30",
+      "last_mark_price": 10.640000343322754,
+      "sessions_held": 6,
       "shares": 1,
       "signal_date": "2026-12-21",
       "stop_price": 10.01052,
@@ -926,14 +923,27 @@
           "no_chase_8": true
         },
         "note": "Shadow only: not an executed or funded trade",
-        "outcome": null,
+        "observed_outcome_at_utc": "2026-12-31T03:48:37.500394+00:00",
+        "outcome": {
+          "entry_date": "2026-12-21",
+          "entry_gap_pct": -0.36232,
+          "entry_price": 2.770625,
+          "exit_date": "2026-12-22",
+          "exit_price": 2.529858,
+          "exit_reason": "protective_stop",
+          "first_session_low_vs_signal_pct": -5.43479,
+          "net_return_pct": -8.69,
+          "sessions_held": 2,
+          "signal_close": 2.76,
+          "status": "evaluated"
+        },
         "return_20d_pct": 1.47059,
         "return_5d_pct": 2.22222,
         "score": 3.9926,
         "signal_close": 2.76,
         "signal_date": "2026-12-18",
         "spy_return_5d_pct": 3.13347,
-        "status": "awaiting_seven_sessions",
+        "status": "evaluated",
         "ticker": "WVE",
         "volume_ratio": 1.29001,
         "was_selected_by_live_paper": false
@@ -981,7 +991,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-31T02:01:42.895372+00:00",
+    "last_observation_utc": "2026-12-31T03:48:37.500394+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
