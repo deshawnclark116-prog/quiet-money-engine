@@ -317,6 +317,16 @@
       "equity": 22.7031,
       "stale_positions": [],
       "unrealized_pnl": -0.2169
+    },
+    {
+      "cash": 5.6817,
+      "date": "2026-12-30",
+      "equity": 22.7031,
+      "stale_positions": [
+        "NMFC",
+        "NMRK"
+      ],
+      "unrealized_pnl": -0.2169
     }
   ],
   "events": [
@@ -590,7 +600,7 @@
       "ticker": "NMFC"
     }
   ],
-  "last_run_at_utc": "2026-12-30T20:56:55.353327+00:00",
+  "last_run_at_utc": "2026-12-31T02:01:42.895372+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -971,7 +981,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2026-12-30T20:56:55.353327+00:00",
+    "last_observation_utc": "2026-12-31T02:01:42.895372+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },
