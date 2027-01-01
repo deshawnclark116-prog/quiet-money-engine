@@ -7,7 +7,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Metric | Value |
 |---|---:|
-| Latest evaluation date | 2026-12-30 |
+| Latest evaluation date | 2026-12-31 |
 | Initial bankroll | $25.00 |
 | Marked portfolio equity | $22.42 |
 | Cash | $5.68 |
@@ -27,7 +27,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 | Open positions | 2 |
 | Pending next-session entries | 0 |
 | Price feed errors | 0 |
-| Stale position marks | None |
+| Stale position marks | NMFC, NMRK |
 | Forward research signals logged | 11 |
 | Shadow outcomes resolved | 9 |
 

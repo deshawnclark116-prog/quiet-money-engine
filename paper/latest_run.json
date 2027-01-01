@@ -2,7 +2,7 @@
   "evaluation": {
     "cash": 5.681689,
     "closed": 7,
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "equity": 22.4152,
     "forward_shadow": {
       "new_signals": 0,
@@ -17,7 +17,10 @@
     "pending": 0,
     "scan_count": 72,
     "signals": [],
-    "stale_positions": [],
+    "stale_positions": [
+      "NMFC",
+      "NMRK"
+    ],
     "unrealized_pnl": -0.5048
   },
   "paper_only": true,
