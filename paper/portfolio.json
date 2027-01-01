@@ -1,12 +1,12 @@
 {
   "benchmark": {
-    "last_close": 729.6099853515625,
-    "last_date": "2026-12-30",
+    "last_close": 723.4099731445312,
+    "last_date": "2026-12-31",
     "start_close": 757.1199951171875,
     "start_date": "2026-11-12",
     "ticker": "SPY"
   },
-  "cash": 5.681689,
+  "cash": 16.132714,
   "closed_trades": [
     {
       "entry_date": "2026-11-13",
@@ -91,6 +91,18 @@
       "shares": 4,
       "signal_date": "2026-12-17",
       "ticker": "WVE"
+    },
+    {
+      "entry_date": "2026-12-22",
+      "entry_price": 10.881,
+      "exit_date": "2026-12-31",
+      "exit_price": 10.451025,
+      "exit_reason": "time_exit",
+      "pnl_usd": -0.429975,
+      "return_pct": -3.9516,
+      "shares": 1,
+      "signal_date": "2026-12-21",
+      "ticker": "NMRK"
     }
   ],
   "equity_history": [
@@ -326,14 +338,11 @@
       "unrealized_pnl": -0.5048
     },
     {
-      "cash": 5.6817,
+      "cash": 16.1327,
       "date": "2026-12-31",
-      "equity": 22.4152,
-      "stale_positions": [
-        "NMFC",
-        "NMRK"
-      ],
-      "unrealized_pnl": -0.5048
+      "equity": 22.2763,
+      "stale_positions": [],
+      "unrealized_pnl": -0.2137
     }
   ],
   "events": [
@@ -605,9 +614,23 @@
       "shares": 1,
       "signal_date": "2026-12-28",
       "ticker": "NMFC"
+    },
+    {
+      "entry_date": "2026-12-22",
+      "entry_price": 10.881,
+      "exit_date": "2026-12-31",
+      "exit_price": 10.451025,
+      "exit_reason": "time_exit",
+      "kind": "EXIT",
+      "pnl_usd": -0.429975,
+      "return_pct": -3.9516,
+      "seq": 26,
+      "shares": 1,
+      "signal_date": "2026-12-21",
+      "ticker": "NMRK"
     }
   ],
-  "last_run_at_utc": "2027-01-01T02:28:32.122254+00:00",
+  "last_run_at_utc": "2027-01-01T03:55:53.306262+00:00",
   "last_signal_date": {
     "ACHR": "2026-11-12",
     "AMPX": "2026-11-12",
@@ -626,27 +649,14 @@
       "entry_cost": 6.357325,
       "entry_date": "2026-12-29",
       "entry_price": 6.357325,
-      "last_evaluated_date": "2026-12-30",
-      "last_mark_price": 6.21999979019165,
-      "sessions_held": 2,
+      "last_evaluated_date": "2026-12-31",
+      "last_mark_price": 6.190000057220459,
+      "sessions_held": 3,
       "shares": 1,
       "signal_date": "2026-12-28",
       "stop_price": 5.848739,
       "target_price": 7.374497,
       "ticker": "NMFC"
-    },
-    "NMRK": {
-      "entry_cost": 10.881,
-      "entry_date": "2026-12-22",
-      "entry_price": 10.881,
-      "last_evaluated_date": "2026-12-30",
-      "last_mark_price": 10.640000343322754,
-      "sessions_held": 6,
-      "shares": 1,
-      "signal_date": "2026-12-21",
-      "stop_price": 10.01052,
-      "target_price": 12.62196,
-      "ticker": "NMRK"
     }
   },
   "schema": 1,
@@ -967,14 +977,27 @@
           "no_chase_8": true
         },
         "note": "Shadow only: not an executed or funded trade",
-        "outcome": null,
+        "observed_outcome_at_utc": "2027-01-01T03:55:53.306262+00:00",
+        "outcome": {
+          "entry_date": "2026-12-22",
+          "entry_gap_pct": -0.73529,
+          "entry_price": 10.881,
+          "exit_date": "2026-12-31",
+          "exit_price": 10.451025,
+          "exit_reason": "time_exit",
+          "first_session_low_vs_signal_pct": -4.18198,
+          "net_return_pct": -3.95162,
+          "sessions_held": 7,
+          "signal_close": 10.88,
+          "status": "evaluated"
+        },
         "return_20d_pct": 12.16495,
         "return_5d_pct": 5.3243,
         "score": 5.8242,
         "signal_close": 10.88,
         "signal_date": "2026-12-21",
         "spy_return_5d_pct": 4.88221,
-        "status": "awaiting_seven_sessions",
+        "status": "evaluated",
         "ticker": "NMRK",
         "volume_ratio": 1.46033,
         "was_selected_by_live_paper": true
@@ -1001,7 +1024,7 @@
         "was_selected_by_live_paper": true
       }
     ],
-    "last_observation_utc": "2027-01-01T02:28:32.122254+00:00",
+    "last_observation_utc": "2027-01-01T03:55:53.306262+00:00",
     "schema": 1,
     "version": "prospective_shadow_entry_v1"
   },

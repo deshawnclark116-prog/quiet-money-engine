@@ -9,34 +9,33 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 |---|---:|
 | Latest evaluation date | 2026-12-31 |
 | Initial bankroll | $25.00 |
-| Marked portfolio equity | $22.42 |
-| Cash | $5.68 |
-| Total net P&L (marked) | $-2.58 |
-| Total return | -10.34% |
-| SPY passive return (observed period) | -3.63% |
-| Return minus SPY (percentage points) | -6.71 |
-| Current week net P&L (marked) | $-0.30 |
+| Marked portfolio equity | $22.28 |
+| Cash | $16.13 |
+| Total net P&L (marked) | $-2.72 |
+| Total return | -10.89% |
+| SPY passive return (observed period) | -4.45% |
+| Return minus SPY (percentage points) | -6.44 |
+| Current week net P&L (marked) | $-0.44 |
 | Weekly target (not guaranteed) | +$100.00 |
-| Progress against weekly target | -0.3% |
-| Realized P&L | $-2.08 |
-| Unrealized P&L, price marks | $-0.50 |
-| Closed trades | 7 |
+| Progress against weekly target | -0.4% |
+| Realized P&L | $-2.51 |
+| Unrealized P&L, price marks | $-0.21 |
+| Closed trades | 8 |
 | Winning trades | 2 |
-| Closed-trade win rate | 28.6% |
+| Closed-trade win rate | 25.0% |
 | Max snapshot-to-snapshot drawdown | 13.07% |
-| Open positions | 2 |
+| Open positions | 1 |
 | Pending next-session entries | 0 |
 | Price feed errors | 0 |
-| Stale position marks | NMFC, NMRK |
+| Stale position marks | None |
 | Forward research signals logged | 11 |
-| Shadow outcomes resolved | 9 |
+| Shadow outcomes resolved | 10 |
 
 ## Open positions
 
 | Ticker | Shares | Entry | Stop | Target | Opened |
 |---|---:|---:|---:|---:|---|
 | NMFC | 1 | $6.3573 | $5.8487 | $7.3745 | 2026-12-29 |
-| NMRK | 1 | $10.8810 | $10.0105 | $12.6220 | 2026-12-22 |
 
 ## Pending signals
 
@@ -48,6 +47,7 @@ The strategy is unvalidated. This is NOT an investment performance claim.
 
 | Ticker | Entry | Exit | Shares | Net P&L | Exit trigger |
 |---|---|---|---:|---:|---|
+| NMRK | 2026-12-22 | 2026-12-31 | 1 | $-0.43 | time_exit |
 | WVE | 2026-12-18 | 2026-12-18 | 4 | $-1.05 | protective_stop |
 | ASYS | 2026-12-15 | 2026-12-17 | 1 | $+1.95 | profit_target |
 | LCID | 2026-12-14 | 2026-12-14 | 4 | $-1.07 | protective_stop |
